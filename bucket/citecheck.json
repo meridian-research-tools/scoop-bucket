@@ -1,0 +1,28 @@
+{
+    "version": "1.0.2",
+    "description": "Local-first desktop bibliography and citation verification application for .docx, .md, .bib, and .ris files.",
+    "homepage": "https://github.com/meridian-research-tools/citecheck",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/meridian-research-tools/citecheck/releases/download/v1.0.2/CiteCheck_1.0.2_x64-setup.exe#/dl.7z",
+            "hash": "7f735cf28cd63a992cb89830b212733ba2c6de084a1c41b13781f114d65eb996"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$TEMP\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "bin": "citecheck-cli.exe",
+    "shortcuts": [
+        [
+            "citecheck.exe",
+            "CiteCheck"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/meridian-research-tools/citecheck/releases/download/v$version/CiteCheck_$version_x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
